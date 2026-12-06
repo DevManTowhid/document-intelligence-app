@@ -1,0 +1,11 @@
+flowchart TD
+  U[Next.js React frontend] -->|HTTPS REST and multipart uploads| A[FastAPI API]
+  A -->|Persist source + metadata| DB[(SQLite demo database)]
+  A -->|Enqueue document ID| Q[(Redis broker)]
+  Q --> W[Celery worker]
+  W --> P[PDF / image OCR / spreadsheet parsers]
+  P --> X[Evidence-aware Gemini extraction]
+  X --> V[Decimal validation + duplicate detection]
+  V --> DB
+  W -->|Optional embedding vector| EMB[(Embedding table)]
+  U -->|Poll job / inspect / correct / search| A
